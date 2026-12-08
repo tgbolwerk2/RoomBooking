@@ -1,0 +1,298 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Tailwind v4: enable the `.dark` class variant (shadcn dark mode). */
+@custom-variant dark (&:is(.dark *));
+
+/* ---- Font: Inter first, Apple system stack as fallback ----
+ * Inter (SIL Open Font License, free for commercial/public use) gives a
+ * consistent SF-like look on ALL platforms. On Apple devices, if Inter fails
+ * to load, -apple-system still resolves to San Francisco from the OS.
+ *
+ * Load Inter ONE of these ways (pick one):
+ *
+ *   A) Self-host via Fontsource (recommended — no external requests):
+ *        npm i @fontsource-variable/inter
+ *      then at the top of your app entry (e.g. app/layout.tsx or main.tsx):
+ *        import "@fontsource-variable/inter";
+ *
+ *   B) Next.js next/font (self-hosts + optimizes automatically):
+ *        import { Inter } from "next/font/google";
+ *        const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
+ *        // add className={inter.variable} to <html>
+ *
+ *   C) Quick CDN (simplest, adds an external request) — put in <head>:
+ *        <link rel="preconnect" href="https://fonts.googleapis.com">
+ *        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+ *
+ * Do NOT self-host SF Pro/SF Mono files — that would violate Apple's license.
+ * The -apple-system keyword below is the compliant way to reach SF.
+ */
+:root {
+  --app-font-sans:
+    "Inter", "Inter Variable", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Helvetica, Arial, sans-serif;
+  --app-font-mono:
+    ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, "Cascadia Code",
+    Consolas, monospace;
+  --sidebar: hsl(0 0% 98%);
+  --sidebar-foreground: hsl(240 5.3% 26.1%);
+  --sidebar-primary: hsl(240 5.9% 10%);
+  --sidebar-primary-foreground: hsl(0 0% 98%);
+  --sidebar-accent: hsl(240 4.8% 95.9%);
+  --sidebar-accent-foreground: hsl(240 5.9% 10%);
+  --sidebar-border: hsl(220 13% 91%);
+  --sidebar-ring: hsl(217.2 91.2% 59.8%);
+}
+
+/* Apple-flavored shadcn/ui theme
+ * - Primary: Brand Blue (#2F54E5, lifted in dark mode)
+ * - Destructive: Apple System Red (#FF3B30 / #FF453A)
+ * - Neutral grays (chroma 0) to match Apple's true-neutral system grays
+ * - Chart palette from Apple's system colors (blue, green, orange, red, purple)
+ * - Radius tightened to 0.625rem for a restrained, HIG-like corner
+ */
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+
+  /* Brand Blue #2F54E5 */
+  --primary: oklch(0.516 0.223 266.8);
+  --primary-foreground: oklch(0.985 0 0);
+
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+
+  /* Neutral, NOT Brand Blue: shadcn treats --accent as a hover/raised surface,
+	 * so Skeleton, menu items, calendar cells and selects all paint with it. Tint
+	 * it and every skeleton pulses blue. Brand Blue belongs on --primary only. */
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+
+  /* System Red #FF3B30 */
+  --destructive: oklch(0.637 0.237 25.9);
+  --destructive-foreground: oklch(0.985 0 0);
+
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.516 0.223 266.8);
+
+  /* Apple system colors: blue, green, orange, red, purple */
+  --chart-1: oklch(0.516 0.223 266.8);
+  --chart-2: oklch(0.762 0.178 148.2);
+  --chart-3: oklch(0.769 0.166 62.3);
+  --chart-4: oklch(0.637 0.237 25.9);
+  --chart-5: oklch(0.601 0.219 312.4);
+
+  /* Conversation series: call, email, meeting, in that fixed order. Brand Blue
+   * plus the reference palette's orange and aqua, validated with the dataviz
+   * palette checks against the white card (all pairs pass; aqua is 2.8:1, so
+   * the chart always ships a legend and a table view). */
+  --activity-call: #2f54e5;
+  --activity-email: #eb6834;
+  --activity-meeting: #1baf7a;
+
+  /* Status: overdue and at-risk. Always shown with an icon and a label. */
+  --warning: oklch(0.86 0.14 85);
+  --warning-foreground: oklch(0.3 0.07 60);
+
+  /* Tints: soft identity colours for avatars and badges. Decorative only;
+   * every badge also carries its label. Each pair clears 9:1. */
+  --tint-blue: oklch(0.93 0.04 255);
+  --tint-blue-foreground: oklch(0.32 0.12 262);
+  --tint-amber: oklch(0.94 0.06 85);
+  --tint-amber-foreground: oklch(0.36 0.08 60);
+  --tint-green: oklch(0.93 0.05 160);
+  --tint-green-foreground: oklch(0.33 0.07 160);
+  --tint-rose: oklch(0.93 0.04 10);
+  --tint-rose-foreground: oklch(0.36 0.11 15);
+  --tint-violet: oklch(0.93 0.04 295);
+  --tint-violet-foreground: oklch(0.35 0.13 295);
+  --tint-cyan: oklch(0.93 0.04 210);
+  --tint-cyan-foreground: oklch(0.34 0.07 220);
+
+  --radius: 0.625rem;
+
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.516 0.223 266.8);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.516 0.223 266.8);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+
+  /* Brand Blue lifted for dark mode. This value has two contrast duties that
+	 * pull opposite ways, and no single blue clears AA (4.5:1) on both — they
+	 * cross at ~4.4:1. Lightness is tuned for the blue as text, icon, chart line
+	 * and focus ring against the page (5.2:1 AA); white button labels land at
+	 * 3.6:1, which WCAG allows for large/bold text and UI components. Apple makes
+	 * the same trade — system blue #0A84FF is 3.5:1 under white. Chroma drops to
+	 * 0.204 because 0.22 falls outside sRGB at this lightness and would clip.
+	 * Raising legibility on the fill means lowering it everywhere else. */
+  --primary: oklch(0.62 0.204 266.8);
+  --primary-foreground: oklch(0.985 0 0);
+
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+
+  /* Neutral surface — see the light-mode note above */
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+
+  /* System Red (dark) #FF453A */
+  --destructive: oklch(0.684 0.216 24.9);
+  --destructive-foreground: oklch(0.985 0 0);
+
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.62 0.204 266.8);
+
+  /* Apple system colors (dark variants): blue, green, orange, red, purple */
+  --chart-1: oklch(0.62 0.204 266.8);
+  --chart-2: oklch(0.792 0.181 149.6);
+  --chart-3: oklch(0.792 0.155 66.1);
+  --chart-4: oklch(0.684 0.216 24.9);
+  --chart-5: oklch(0.658 0.201 313.2);
+
+  /* The same three hues stepped for the dark card (#171717), validated as a
+   * set there: every check passes, all three at 3:1 or more. */
+  --activity-call: #4e7aff;
+  --activity-email: #d95926;
+  --activity-meeting: #199e70;
+
+  --warning: oklch(0.75 0.15 70);
+  --warning-foreground: oklch(0.205 0 0);
+
+  /* The same tints stepped for the dark surfaces. */
+  --tint-blue: oklch(0.32 0.08 262);
+  --tint-blue-foreground: oklch(0.9 0.05 255);
+  --tint-amber: oklch(0.34 0.06 70);
+  --tint-amber-foreground: oklch(0.92 0.07 85);
+  --tint-green: oklch(0.32 0.05 160);
+  --tint-green-foreground: oklch(0.9 0.06 160);
+  --tint-rose: oklch(0.33 0.07 15);
+  --tint-rose-foreground: oklch(0.91 0.05 10);
+  --tint-violet: oklch(0.33 0.08 295);
+  --tint-violet-foreground: oklch(0.91 0.05 295);
+  --tint-cyan: oklch(0.32 0.05 220);
+  --tint-cyan-foreground: oklch(0.9 0.05 210);
+
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.62 0.204 266.8);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.62 0.204 266.8);
+}
+
+/* ---- Map tokens into the Tailwind theme ----
+ * This is what makes utilities like bg-primary, text-foreground,
+ * border-border, font-sans, rounded-lg, etc. resolve to the values above.
+ * Source vars are named differently (--app-font-*) to avoid a self-loop.
+ */
+@theme inline {
+  --font-sans: var(--app-font-sans);
+  --font-mono: var(--app-font-mono);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-activity-call: var(--activity-call);
+  --color-activity-email: var(--activity-email);
+  --color-activity-meeting: var(--activity-meeting);
+  --color-tint-blue: var(--tint-blue);
+  --color-tint-blue-foreground: var(--tint-blue-foreground);
+  --color-tint-amber: var(--tint-amber);
+  --color-tint-amber-foreground: var(--tint-amber-foreground);
+  --color-tint-green: var(--tint-green);
+  --color-tint-green-foreground: var(--tint-green-foreground);
+  --color-tint-rose: var(--tint-rose);
+  --color-tint-rose-foreground: var(--tint-rose-foreground);
+  --color-tint-violet: var(--tint-violet);
+  --color-tint-violet-foreground: var(--tint-violet-foreground);
+  --color-tint-cyan: var(--tint-cyan);
+  --color-tint-cyan-foreground: var(--tint-cyan-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* ---- Base layer: apply tokens globally ---- */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    min-width: 320px;
+    font-family: var(--app-font-sans);
+    /* Apple-like text rendering */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv01", "ss01";
+    letter-spacing: -0.01em;
+  }
+}

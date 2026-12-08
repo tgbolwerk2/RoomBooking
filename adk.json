@@ -1,5 +1,14 @@
 {
 	"version": 1,
-	"files": {},
-	"apps": {}
+	"files": {
+		"CRM": {
+			"target": "fmnet://localhost/CRM"
+		}
+	},
+	"apps": {
+		"crm": {
+			"path": "webviewer-apps/crm",
+			"file": "CRM"
+		}
+	}
 }

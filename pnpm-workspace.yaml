@@ -1,0 +1,17 @@
+# This setting defines where in the repo your apps/packages that need installed dependancies exist. Think of this as a list of paths to your package.json files. The workspace root only holds the apps, so it is not itself a package.
+packages:
+  - "webviewer-apps/*"
+
+allowBuilds:
+  "@parcel/watcher": true
+  "esbuild": true
+  "msgpackr-extract": true
+  "msw": true
+
+minimumReleaseAge: 1440
+
+trustPolicy: no-downgrade
+
+trustPolicyIgnoreAfter: 43200
+
+blockExoticSubdeps: true

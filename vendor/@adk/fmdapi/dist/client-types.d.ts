@@ -1,0 +1,246 @@
+import { z } from "zod/v4";
+export declare const ZFieldValue: z.ZodUnion<readonly [z.ZodString, z.ZodNumber, z.ZodNull, z.ZodUnknown]>;
+export type FieldValue = z.infer<typeof ZFieldValue>;
+export declare const ZFieldData: z.ZodRecord<z.ZodString, z.ZodUnion<readonly [z.ZodString, z.ZodNumber, z.ZodNull, z.ZodUnknown]>>;
+export type FieldData = Record<string, unknown>;
+export interface GenericPortalData {
+    [key: string]: {
+        [x: string]: string | number | null | unknown;
+    };
+}
+export type PortalsWithIds<U extends GenericPortalData = GenericPortalData> = {
+    [key in keyof U]: Array<U[key] & {
+        recordId: string;
+        modId: string;
+    }>;
+};
+export type UpdatePortalsWithIds<U extends GenericPortalData = GenericPortalData> = {
+    [key in keyof U]: Array<U[key] & {
+        recordId: string;
+        modId?: string;
+    }>;
+};
+export interface PortalDataInfo {
+    /** Present only when the portal has an object name. */
+    portalObjectName?: string;
+    database: string;
+    table: string;
+    /** Related records in the portal (after its filter), not just this page. */
+    foundCount: number;
+    returnedCount: number;
+}
+export interface FMRecord<T extends FieldData = FieldData, U extends GenericPortalData = GenericPortalData> {
+    fieldData: T;
+    recordId: string;
+    modId: string;
+    portalData: PortalsWithIds<U>;
+    /** One entry per portal returned; absent when the layout has none. */
+    portalDataInfo?: PortalDataInfo[];
+}
+export interface ScriptParams {
+    script?: string;
+    "script.param"?: string;
+    "script.prerequest"?: string;
+    "script.prerequest.param"?: string;
+    "script.presort"?: string;
+    "script.presort.param"?: string;
+    timeout?: number;
+}
+declare const ZScriptResponse: z.ZodObject<{
+    scriptResult: z.ZodOptional<z.ZodString>;
+    scriptError: z.ZodOptional<z.ZodString>;
+    "scriptResult.prerequest": z.ZodOptional<z.ZodString>;
+    "scriptError.prerequest": z.ZodOptional<z.ZodString>;
+    "scriptResult.presort": z.ZodOptional<z.ZodString>;
+    "scriptError.presort": z.ZodOptional<z.ZodString>;
+}, z.core.$strip>;
+export type ScriptResponse = z.infer<typeof ZScriptResponse>;
+export declare const ZDataInfo: z.ZodObject<{
+    database: z.ZodString;
+    layout: z.ZodString;
+    table: z.ZodString;
+    totalRecordCount: z.ZodNumber;
+    foundCount: z.ZodNumber;
+    returnedCount: z.ZodNumber;
+}, z.core.$strip>;
+export type DataInfo = z.infer<typeof ZDataInfo>;
+export type CreateParams<U extends GenericPortalData = GenericPortalData> = ScriptParams & {
+    portalData?: UpdatePortalsWithIds<U>;
+};
+export type CreateResponse = ScriptResponse & {
+    recordId: string;
+    modId: string;
+};
+export type UpdateParams<U extends GenericPortalData = GenericPortalData> = CreateParams<U> & {
+    modId?: number;
+};
+export type UpdateResponse = ScriptResponse & {
+    modId: string;
+};
+export type DeleteParams = ScriptParams;
+export type DeleteResponse = ScriptResponse;
+export interface RangeParams {
+    offset?: number;
+    limit?: number;
+}
+export interface RangeParamsRaw {
+    _offset?: number;
+    _limit?: number;
+}
+/**
+ * Which related rows each portal returns, keyed by portal object name (or the
+ * table occurrence name when the portal has none). `offset` replaces the
+ * portal's "Initial row" setting rather than adding to it.
+ *
+ * Without a `limit`, FileMaker returns only the portal's visible "Number of
+ * rows" unless the portal has "Allow vertical scrolling" on, and never more
+ * than 50. Pass a `limit` whenever every related row matters.
+ */
+export type PortalRanges<U extends GenericPortalData = GenericPortalData> = Partial<{
+    [key in keyof U]: RangeParams;
+}>;
+export interface PortalRangesParams<U extends GenericPortalData = GenericPortalData> {
+    portalRanges?: PortalRanges<U>;
+}
+export type GetParams<U extends GenericPortalData = GenericPortalData> = ScriptParams & PortalRangesParams<U> & {
+    "layout.response"?: string;
+    dateformats?: "US" | "file_locale" | "ISO8601";
+};
+export interface Sort<T extends FieldData = FieldData> {
+    fieldName: keyof T;
+    sortOrder?: "ascend" | "descend" | (string & {});
+}
+export type ListParams<T extends FieldData = FieldData, U extends GenericPortalData = GenericPortalData> = GetParams<U> & RangeParams & {
+    sort?: Sort<T> | Sort<T>[];
+};
+export type ListParamsRaw<T extends FieldData = FieldData, U extends GenericPortalData = GenericPortalData> = GetParams<U> & RangeParamsRaw & {
+    _sort?: Sort<T>[];
+};
+export type GetResponse<T extends FieldData = FieldData, U extends GenericPortalData = GenericPortalData> = ScriptResponse & {
+    data: FMRecord<T, U>[];
+    dataInfo: DataInfo;
+};
+export type GetResponseOne<T extends FieldData = FieldData, U extends GenericPortalData = GenericPortalData> = ScriptResponse & {
+    data: FMRecord<T, U>;
+    dataInfo: DataInfo;
+};
+type SecondLevelKeys<T> = {
+    [K in keyof T]: keyof T[K];
+}[keyof T];
+export type Query<T extends FieldData = FieldData, U extends GenericPortalData = GenericPortalData> = Partial<{
+    [key in keyof T]: T[key] extends number ? number | string : string;
+}> & Partial<{
+    [key in SecondLevelKeys<U>]?: string;
+}> & {
+    omit?: "true";
+};
+export interface LayoutMetadataResponse {
+    fieldMetaData: FieldMetaData[];
+    portalMetaData: {
+        [key: string]: FieldMetaData[];
+    };
+    valueLists?: ValueList[];
+}
+export interface ProductInfoMetadataResponse {
+    name: string;
+    dateFormat: string;
+    timeFormat: string;
+    timeStampFormat: string;
+}
+export interface DatabaseMetadataResponse {
+    databases: Array<{
+        name: string;
+    }>;
+}
+export interface FieldMetaData {
+    name: string;
+    type: "normal" | "calculation" | "summary";
+    displayType: "editText" | "popupList" | "popupMenu" | "checkBox" | "calendar" | "radioButtons" | "secureText";
+    result: "text" | "number" | "date" | "time" | "timeStamp" | "container";
+    global: boolean;
+    autoEnter: boolean;
+    fourDigitYear: boolean;
+    maxRepeat: number;
+    maxCharacters: number;
+    notEmpty: boolean;
+    numeric: boolean;
+    repetitions: number;
+    timeOfDay: boolean;
+    valueList?: string;
+}
+interface ValueList {
+    name: string;
+    type: "customList" | "byField";
+    values: Array<{
+        value: string;
+        displayValue: string;
+    }>;
+}
+/**
+ * Represents the data returned by a call to the Data API `layouts` endpoint.
+ */
+export interface AllLayoutsMetadataResponse {
+    /**
+     * A list of `Layout` or `LayoutsFolder` objects.
+     */
+    layouts: LayoutOrFolder[];
+}
+/**
+ * Represents a FileMaker layout.
+ */
+export interface Layout {
+    /**
+     * The name of the layout
+     */
+    name: string;
+    /**
+     * If the node is a layout, `table` may contain the name of the table
+     * the layout is associated with.
+     */
+    table: string;
+}
+/**
+ * Represents a folder of `Layout` or `LayoutsFolder` objects.
+ */
+export interface LayoutsFolder {
+    /**
+     * The name of the folder
+     */
+    name: string;
+    isFolder: boolean;
+    /**
+     * A list of the Layout or LayoutsFolder objects in the folder.
+     */
+    folderLayoutNames?: LayoutOrFolder[];
+}
+export type LayoutOrFolder = Layout | LayoutsFolder;
+/**
+ * Represents the data returned by a call to the Data API `scripts` endpoint.
+ */
+export interface ScriptsMetadataResponse {
+    /**
+     * A list of `Layout` or `LayoutsFolder` objects.
+     */
+    scripts: ScriptOrFolder[];
+}
+interface Script {
+    name: string;
+    isFolder: false;
+}
+interface ScriptFolder {
+    name: string;
+    isFolder: true;
+    folderScriptNames: ScriptOrFolder[];
+}
+export type ScriptOrFolder = Script | ScriptFolder;
+export interface RawFMResponse<T = unknown> {
+    response?: T;
+    messages?: [{
+        code: string;
+    }];
+}
+export declare class FileMakerError extends Error {
+    readonly code: string;
+    constructor(code: string, message: string);
+}
+export {};

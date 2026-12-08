@@ -1,0 +1,37 @@
+{
+  "config": {
+    "type": "fmdapi",
+    "path": "./src/config/schemas/filemaker",
+    "clearOldFiles": true,
+    "clientSuffix": "Layout",
+    "validator": "zod/v4",
+    "webviewerScriptName": "ADK_execute_data_api",
+    "layouts": [
+      {
+        "layoutName": "API_Contacts",
+        "schemaName": "Contacts"
+      },
+      {
+        "layoutName": "API_Addresses",
+        "schemaName": "Addresses"
+      },
+      {
+        "layoutName": "API_Phone Numbers",
+        "schemaName": "PhoneNumbers"
+      },
+      {
+        "layoutName": "API_Email Addresses",
+        "schemaName": "EmailAddresses"
+      },
+      {
+        "layoutName": "API_Deal",
+        "schemaName": "Deal"
+      },
+      {
+        "layoutName": "API_Activity",
+        "schemaName": "Activity"
+      }
+    ],
+    "fileName": "CRM"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "name": "@adk/fmdapi",
+  "version": "0.4.5",
+  "description": "ADK React/Vite webviewer data package: runtime fmFetch/DataApi/WebViewerAdapter, command helpers, and Vite bridge.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/proofsh/forge.git",
+    "directory": "packages/fmdapi"
+  },
+  "keywords": [
+    "adk",
+    "filemaker",
+    "webviewer",
+    "tanstack-intent"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./adapter": {
+      "types": "./dist/adapter.d.ts",
+      "default": "./dist/adapter.js"
+    },
+    "./channel": {
+      "types": "./dist/fm-channel-client.d.ts",
+      "default": "./dist/fm-channel-client.js"
+    },
+    "./commands": {
+      "types": "./dist/commands.d.ts",
+      "default": "./dist/commands.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "default": "./dist/react.js"
+    },
+    "./vite": {
+      "types": "./dist/vite-plugins.d.ts",
+      "default": "./dist/vite-plugins.js"
+    },
+    "./vite-plugins": {
+      "types": "./dist/vite-plugins.d.ts",
+      "default": "./dist/vite-plugins.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "dependencies": {
+    "@standard-schema/spec": "^1.1.0",
+    "uuid": "^11.1.1",
+    "zod": "^4.3.6"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "vite": ">=5.0.0"
+  },
+  "peerDependenciesMeta": {
+    "vite": {
+      "optional": true
+    }
+  }
+}

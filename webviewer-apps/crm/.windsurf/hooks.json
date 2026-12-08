@@ -1,0 +1,10 @@
+{
+  "hooks": {
+    "post_write_code": [
+      {
+        "command": "pnpm run fix --hook",
+        "show_output": true
+      }
+    ]
+  }
+}

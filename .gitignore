@@ -1,0 +1,15 @@
+# Local
+.DS_Store
+*.local
+*.log*
+.env*
+
+# Dependencies
+node_modules
+.pnpm-store
+
+# IDE
+.idea
+
+# fm ops scratch
+ops/

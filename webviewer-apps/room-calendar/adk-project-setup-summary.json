@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "runId": "2026-12-10T04-35-27.622Z",
+  "status": "incomplete",
+  "startedAt": "2026-12-10T04:35:27.622Z",
+  "logFile": "project-setup.log",
+  "phases": [
+    {
+      "id": "scaffold",
+      "label": "Scaffold project files",
+      "status": "ok",
+      "afterFix": ["adk doctor"],
+      "summary": "Project files written."
+    },
+    {
+      "id": "layout",
+      "label": "Create the app's FileMaker layout",
+      "status": "ok",
+      "fix": [
+        "adk components apply --file \"RoomBooking\"",
+        "adk app add room-calendar --force"
+      ],
+      "afterFix": ["adk doctor"],
+      "summary": "Created the FileMaker layout \"room-calendar\" in the \"Agentic Development Kit\" folder, with the app's web viewer on it."
+    },
+    {
+      "id": "dependencies",
+      "label": "Install dependencies",
+      "status": "ok",
+      "fix": ["pnpm install"],
+      "afterFix": ["adk doctor"],
+      "summary": "Dependencies installed."
+    },
+    {
+      "id": "tooling",
+      "label": "Configure tooling",
+      "status": "failed",
+      "fix": ["pnpm install"],
+      "afterFix": ["adk doctor"],
+      "summary": "Command failed: pnpm dlx ultracite@^7 init --quiet --linter oxlint --pm pnpm --frameworks react --editors cursor --agents claude codex --hooks cursor windsurf"
+    },
+    {
+      "id": "generation",
+      "label": "Generate initial files",
+      "status": "ok",
+      "fix": ["pnpm typegen"],
+      "afterFix": ["adk doctor"],
+      "summary": "Initial files generated."
+    },
+    {
+      "id": "quality",
+      "label": "Run fix and lint",
+      "status": "failed",
+      "fix": ["pnpm fix", "pnpm lint"],
+      "afterFix": ["adk doctor"],
+      "summary": "Command failed: pnpm fix"
+    },
+    {
+      "id": "commit",
+      "label": "Commit the new app files",
+      "status": "not-run",
+      "fix": [
+        "git add -- adk.json webviewer-apps/room-calendar",
+        "git commit -m \"Add room-calendar web viewer app\""
+      ],
+      "afterFix": ["adk doctor"],
+      "summary": "Skipped by --no-commit."
+    }
+  ],
+  "finishedAt": "2026-12-10T04:35:39.040Z"
+}

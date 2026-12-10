@@ -3,12 +3,20 @@
 	"files": {
 		"CRM": {
 			"target": "fmnet://localhost/CRM"
+		},
+		"RoomBooking": {
+			"target": "RoomBooking.fmp12",
+			"username": "Admin"
 		}
 	},
 	"apps": {
 		"crm": {
 			"path": "webviewer-apps/crm",
 			"file": "CRM"
+		},
+		"room-calendar": {
+			"path": "webviewer-apps/room-calendar",
+			"file": "RoomBooking"
 		}
 	}
 }

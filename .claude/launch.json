@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "room-calendar",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--dir", "webviewer-apps/room-calendar", "run", "dev"],
+      "port": 5175
+    }
+  ]
+}

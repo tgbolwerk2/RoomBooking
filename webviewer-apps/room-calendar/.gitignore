@@ -1,0 +1,22 @@
+# Local
+.DS_Store
+*.local
+*.log*
+.env*
+
+# Dist
+node_modules
+.pnpm-store
+dist/
+# A vendored package's dist/ is its code, not this app's build output.
+!vendor/**/dist/
+.vinxi
+.output
+.vercel
+.netlify
+.wrangler
+
+# IDE
+.vscode/*
+!.vscode/extensions.json
+.idea

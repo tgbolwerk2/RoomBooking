@@ -1,0 +1,12 @@
+{
+  "config": {
+    "type": "fmdapi",
+    "path": "./src/config/schemas/filemaker",
+    "clearOldFiles": true,
+    "clientSuffix": "Layout",
+    "validator": "zod/v4",
+    "webviewerScriptName": "ADK_execute_data_api",
+    "layouts": [],
+    "fileName": "RoomBooking"
+  }
+}
